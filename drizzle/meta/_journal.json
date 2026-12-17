@@ -15,6 +15,13 @@
       "when": 1797409302832,
       "tag": "0001_safe_sally_floyd",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797507632613,
+      "tag": "0002_green_maria_hill",
+      "breakpoints": true
     }
   ]
 }
