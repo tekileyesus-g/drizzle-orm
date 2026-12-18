@@ -1,3 +1,4 @@
+
 import {
   pgTable,
   serial,
@@ -15,14 +16,25 @@ export const users = pgTable(
     name: varchar("name", {
       length: 100,
     }).notNull(),
+
     age: integer(),
+
     email: varchar("email", {
       length: 255,
     })
       .notNull()
       .unique(),
 
-    createdAt: timestamp("created_at").defaultNow().notNull(),
+    createdAt: timestamp("created_at")
+      .defaultNow()
+      .notNull(),
   },
-  (table) => [index("users_name_idx").on(table.name)],
+  (table) => [
+    index("users_name_idx").on(table.name),
+
+    index("users_age_created_at_idx").on(
+      table.age,
+      table.createdAt.desc(),
+    ),
+  ]
 );
